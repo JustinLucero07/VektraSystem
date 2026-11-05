@@ -1,0 +1,48 @@
+<!--{
+  "title": "Cómo automatizar WhatsApp Business con n8n e IA sin pagar licencias abusivas",
+  "seoTitle": "Automatizar WhatsApp Business con n8n e IA",
+  "description": "Guía práctica para conectar la API oficial de WhatsApp con n8n e inteligencia artificial: qué necesitas, cuánto cuesta, un flujo de ejemplo y los errores que conviene evitar.",
+  "category": "automation",
+  "date": "2026-10-14",
+  "minutes": 7,
+  "tags": ["WhatsApp Cloud API", "n8n", "IA", "CRM"],
+  "cta": { "href": "/automatizaciones", "label": "Ver automatizaciones" }
+}-->
+<p>Si tu negocio recibe decenas de mensajes de WhatsApp al día preguntando lo mismo (precios, horarios, disponibilidad), una automatización bien hecha puede responder al instante, registrar al cliente y avisarte solo cuando de verdad hace falta una persona.</p>
+<p>Muchos servicios de “chatbots” cobran mensualidades altas por algo que puedes construir con herramientas abiertas. Así lo hacemos nosotros.</p>
+
+<h2>Las piezas que necesitas</h2>
+<ul>
+  <li><strong>WhatsApp Business Platform (Cloud API)</strong> de Meta: es la vía oficial para que un sistema envíe y reciba mensajes. No uses aplicaciones que “simulan” WhatsApp Web: Meta puede bloquear el número.</li>
+  <li><strong>n8n</strong>: una herramienta de automatización visual. Puedes instalarla en tu propio servidor, sin pagar por cada flujo ni por cada ejecución.</li>
+  <li><strong>Un modelo de IA</strong> (por ejemplo, Claude o GPT) para entender lo que escribe el cliente y redactar respuestas.</li>
+  <li><strong>Tu fuente de datos</strong>: Google Sheets, tu CRM o la base de datos de tu sistema.</li>
+</ul>
+
+<h2>Cuánto cuesta realmente</h2>
+<ul>
+  <li><strong>Meta</strong> cobra por los mensajes de plantilla que tu negocio inicia (recordatorios, promociones, avisos). Las respuestas dentro de la ventana de atención de 24 horas que abre el cliente tienen condiciones más favorables. Revisa la tabla de precios vigente de Meta para Ecuador, porque la cambian periódicamente.</li>
+  <li><strong>n8n autoalojado</strong>: el costo es el servidor. Un VPS modesto suele ser suficiente para una pyme.</li>
+  <li><strong>IA</strong>: se paga por uso. Para clasificar y responder mensajes cortos, el costo mensual de una pyme suele ser bajo, pero conviene ponerle un límite de gasto.</li>
+</ul>
+
+<h2>Un flujo de ejemplo: atender y calificar prospectos</h2>
+<ol>
+  <li><strong>Mensaje entrante:</strong> WhatsApp envía el mensaje a un webhook de n8n.</li>
+  <li><strong>Clasificación:</strong> la IA identifica la intención: pregunta de precio, agendar cita, reclamo u otro.</li>
+  <li><strong>Respuesta automática:</strong> si es una pregunta frecuente, responde con información de tu base de datos (precios reales, no inventados).</li>
+  <li><strong>Registro:</strong> guarda nombre, número e interés en tu CRM o Google Sheets.</li>
+  <li><strong>Escalamiento:</strong> si es un reclamo o un cliente listo para comprar, te avisa a ti o a tu vendedor con un resumen.</li>
+</ol>
+<p>Este mismo esquema sirve para recordatorios de citas en clínicas, avisos de “tu vehículo está listo” en talleres o confirmaciones de pedido en tiendas.</p>
+
+<h2>Errores comunes</h2>
+<ul>
+  <li><strong>Dejar que la IA invente.</strong> El modelo debe responder solo con datos de tu negocio. Si no sabe, debe pasar la conversación a una persona.</li>
+  <li><strong>Enviar promociones sin permiso.</strong> Además de molestar, Meta puede bajar la calidad de tu número. Pide consentimiento y ofrece cómo darse de baja.</li>
+  <li><strong>No guardar el historial.</strong> Cada conversación es información comercial valiosa; regístrala.</li>
+  <li><strong>No cumplir la protección de datos.</strong> En Ecuador la LOPDP regula cómo tratas los datos de tus clientes: informa para qué los usas y protégelos.</li>
+</ul>
+
+<h2>¿Lo construyes tú o lo encargas?</h2>
+<p>Si tienes perfil técnico, n8n tiene buena documentación y una comunidad activa. Si prefieres que funcione desde el primer día, lo instalamos en tu servidor y te entregamos los flujos documentados, sin licencias mensuales con nosotros.</p>

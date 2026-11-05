@@ -7,7 +7,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Diseño Web en Quito · Páginas Web y Software | Vektra Systems</title>
   <meta name="description" content="Diseño de páginas web, tiendas online y software a medida para empresas en Quito. Atención remota, propuestas con precio cerrado y soporte directo.">
-  <meta name="keywords" content="diseño web quito, páginas web quito, desarrollo web quito, software quito, tiendas online quito">
   <meta name="author" content="Vektra Systems">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="geo.region" content="EC-A">
@@ -30,8 +29,9 @@
   <meta name="twitter:image" content="https://vektrasystems.com/img/og-image.jpg">
 
   <link rel="shortcut icon" href="/favicon.ico">
-  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon.png">
-  <link rel="apple-touch-icon" href="/img/favicon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/icons/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,20 +73,69 @@
     ]
   }
   </script>
-  <script>document.documentElement.classList.add('js')</script>
+  <script>(function(d){d.classList.add('js');try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('show-loader');if(sessionStorage.getItem('vkIntro'))d.classList.add('loader-quick')}}catch(e){}})(document.documentElement)</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Cómo coordinamos el proyecto si su base técnica está en Cuenca?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Trabajamos habitualmente con clientes en Quito de forma 100% remota mediante reuniones por Google Meet o Zoom, entorno de pruebas en línea donde puedes ver avances en tiempo real y soporte diario por WhatsApp."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Emiten factura legal para empresas en Ecuador?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, emitimos factura electrónica autorizada por el SRI para personas naturales y empresas jurídicas en todo el Ecuador."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Pueden reunirse presencialmente en Quito?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nuestra base está en Cuenca y trabajamos con Quito de forma remota. En la práctica, las videollamadas y el entorno de pruebas en línea permiten revisar todo con el mismo detalle; si tu proyecto requiere una reunión presencial, lo conversamos en la propuesta."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Pueden mejorar mi posicionamiento en Google para búsquedas en Quito?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Optimizamos tu sitio para búsquedas locales (por ejemplo “abogados laborales en Quito”), configuramos tu Perfil de Empresa en Google y te ayudamos con la estrategia de reseñas. Más detalle en nuestra guía de SEO local."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Mi sitio puede estar en inglés también?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Muchas empresas en Quito trabajan con clientes u organismos internacionales; construimos sitios bilingües con URL y SEO para cada idioma."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 
 <body>
+
+<div class="site-loader" aria-hidden="true" hidden>
+  <div class="ld-inner">
+    <img class="ld-logo" src="/img/loader.svg" alt="" width="764" height="426" decoding="async">
+    <p class="ld-word"><span>VEKTRA</span> <span>SYSTEMS</span></p>
+    <span class="ld-bar"><i></i></span>
+  </div>
+</div>
+
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
-  <aside class="top-bar" aria-label="Aviso corporativo">
-    <span>Páginas web corporativas para empresas y firmas profesionales en Quito</span>
-    <span aria-hidden="true">·</span>
-    <a href="https://wa.me/593992555864?text=Hola%20Vektra%20Systems,%20estoy%20en%20Quito%20y%20quiero%20cotizar%20un%20proyecto"
-      class="top-bar-link" target="_blank" rel="noopener">
-      Cotizar para Quito <svg class="svg-icon" width="12" height="12" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
-    </a>
-  </aside>
 
   <div class="wrap">
     <header class="nav">
@@ -111,7 +160,7 @@
       </nav>
 
       <div class="nav-cta-wrap">
-        <a href="https://wa.me/593992555864?text=Hola%20Vektra%20Systems,%20quiero%20cotizar%20un%20proyecto%20para%20mi%20negocio" class="btn btn-primary" target="_blank" rel="noopener">Cotizar proyecto</a>
+        <a href="/contacto" class="btn btn-primary">Cotizar proyecto</a>
         <button class="burger" id="burger" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navLinks">
           <span></span><span></span><span></span>
         </button>
@@ -167,69 +216,18 @@
           </div>
 
           <div class="hero-modern-visual">
-            <div class="hero-visual-card">
-              <div class="window-header">
-                <div class="window-controls">
-                  <span class="win-btn win-close"></span>
-                  <span class="win-btn win-min"></span>
-                  <span class="win-btn win-max"></span>
-                </div>
-                <div class="window-url-bar">
-                  <svg class="svg-icon" width="12" height="12" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/></svg>
-                  https://corporativo.quito.ec/portal-b2b
-                </div>
-                <div class="window-status-badge">
-                  <span class="live-pulse-dot"></span>
-                  Quito B2B Engine
-                </div>
-              </div>
-
-              <div class="window-content">
-                <div class="hud-metrics-grid">
-                  <div class="hud-metric-box">
-                    <span class="hud-metric-val">100%</span>
-                    <span class="hud-metric-lbl">Validez Fiscal SRI</span>
-                  </div>
-                  <div class="hud-metric-box">
-                    <span class="hud-metric-val">&lt; 0.8s</span>
-                    <span class="hud-metric-lbl">Velocidad Pichincha</span>
-                  </div>
-                  <div class="hud-metric-box">
-                    <span class="hud-metric-val">SSL 256</span>
-                    <span class="hud-metric-lbl">Cifrado Bancario</span>
-                  </div>
-                </div>
-
-                <div class="hud-pipeline-step">
-                  <div class="step-num">01</div>
-                  <div class="step-text">
-                    <strong>Identidad Corporativa & Posicionamiento B2B</strong>
-                    <span>Estructura de autoridad para licitaciones y comités de compra en Quito.</span>
-                  </div>
-                </div>
-
-                <div class="hud-pipeline-step">
-                  <div class="step-num">02</div>
-                  <div class="step-text">
-                    <strong>Captura de Leads Calificados & CRM</strong>
-                    <span>Formularios dinámicos conectados a WhatsApp institucional y email de gerencia.</span>
-                  </div>
-                </div>
-
-                <div class="hud-pipeline-step">
-                  <div class="step-num">03</div>
-                  <div class="step-text">
-                    <strong>Optimización SEO Regional Pichincha</strong>
-                    <span>Indexación con Schema LocalBusiness y coordenadas geográficas de Quito.</span>
-                  </div>
-                </div>
-              </div>
+          <figure class="hero-shot">
+            <div class="device-browser">
+              <div class="device-browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">tryp-cuenca-zahir</span></div>
+              <div class="device-browser-shot"><img src="/img/portfolio-zahir.webp" alt="Sitio web de Zahir Group · TRYP by Wyndham, desarrollado por Vektra Systems" width="1600" height="1000" fetchpriority="high"></div>
             </div>
-          </div>
+            <figcaption class="hero-shot-caption"><span class="live-pulse-dot" aria-hidden="true"></span><span><strong>Zahir Group · TRYP by Wyndham</strong><small>Sitio bilingüe · Hotelería · en producción</small></span></figcaption>
+          </figure>
+        </div>
         </div>
       </section>
 
-      <section class="service-detail-section" data-reveal>
+      <section class="service-detail-section theme-light" data-reveal>
         <div class="service-split-grid">
           <div class="service-split-content">
             <span class="eyebrow">EL ESTÁNDAR CORPORATIVO EN QUITO</span>
@@ -266,8 +264,41 @@
         </div>
       </section>
 
+      <section class="city-section tone-dark" aria-labelledby="city-how">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">Cómo trabajamos con Quito</p>
+            <h2 id="city-how" class="section-title">Un proyecto remoto que se siente <em>cercano.</em></h2>
+          </div>
+          <p class="section-desc">La mayoría de nuestros clientes en la capital nunca necesitó una reunión presencial: todo el proyecto se ve y se aprueba en línea.</p>
+        </div>
+        <ol class="steps-inline" data-reveal-stagger>
+          <li><strong>Videollamada de 30 min</strong><span>Revisamos tu sitio actual, tu competencia en Quito y lo que esperas lograr.</span></li>
+          <li><strong>Propuesta cerrada</strong><span>Alcance, fechas y precio en un documento que puedes llevar a gerencia o a tu comité de compras.</span></li>
+          <li><strong>Prototipo en línea</strong><span>Ves el diseño en un enlace privado y lo comentas con tu equipo.</span></li>
+          <li><strong>Entregas semanales</strong><span>Un entorno de pruebas donde ves cada avance antes de publicarlo.</span></li>
+          <li><strong>Publicación y capacitación</strong><span>Lanzamos y capacitamos a tu equipo por videollamada, con la sesión grabada.</span></li>
+        </ol>
+      </section>
+
+      <section class="city-section theme-light" aria-labelledby="city-sectors">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">Lo que más nos piden en Quito</p>
+            <h2 id="city-sectors" class="section-title">Sitios pensados para <em>vender a empresas.</em></h2>
+          </div>
+          <p class="section-desc">En Quito predominan los servicios profesionales y la venta entre empresas, donde el sitio web funciona como carta de presentación ante clientes corporativos.</p>
+        </div>
+        <div class="city-grid" data-reveal-stagger>
+          <div class="benefit-cell"><strong>Consultoras y firmas legales</strong><span>Páginas por área de práctica, perfiles del equipo y formularios que llegan al socio indicado.</span></div>
+          <div class="benefit-cell"><strong>Proveedores B2B</strong><span>Catálogos técnicos descargables, fichas de producto y solicitud de cotización por volumen.</span></div>
+          <div class="benefit-cell"><strong>Clínicas y centros médicos</strong><span>Especialidades, médicos y agenda de citas con confirmación por WhatsApp.</span></div>
+          <div class="benefit-cell"><strong>ONG e instituciones</strong><span>Sitios accesibles, bilingües si hace falta, con informes y transparencia publicados.</span></div>
+        </div>
+      </section>
+
       <!-- FAQ Quito -->
-      <section class="faq-section" data-reveal>
+      <section class="faq-section theme-light" data-reveal>
         <div class="section-head-center">
           <span class="eyebrow">PREGUNTAS FRECUENTES</span>
           <h2 class="section-title">Dudas sobre diseño web en Quito</h2>
@@ -282,11 +313,23 @@
             <summary>¿Emiten factura legal para empresas en Ecuador? <span class="faq-icon" aria-hidden="true">+</span></summary>
             <p>Sí, emitimos factura electrónica autorizada por el SRI para personas naturales y empresas jurídicas en todo el Ecuador.</p>
           </details>
+          <details class="faq-item">
+            <summary>¿Pueden reunirse presencialmente en Quito? <span class="faq-icon" aria-hidden="true">+</span></summary>
+            <p>Nuestra base está en Cuenca y trabajamos con Quito de forma remota. En la práctica, las videollamadas y el entorno de pruebas en línea permiten revisar todo con el mismo detalle; si tu proyecto requiere una reunión presencial, lo conversamos en la propuesta.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Pueden mejorar mi posicionamiento en Google para búsquedas en Quito? <span class="faq-icon" aria-hidden="true">+</span></summary>
+            <p>Sí. Optimizamos tu sitio para búsquedas locales (por ejemplo “abogados laborales en Quito”), configuramos tu Perfil de Empresa en Google y te ayudamos con la estrategia de reseñas. Más detalle en nuestra <a href="/blog/seo-local-ecuador">guía de SEO local</a>.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Mi sitio puede estar en inglés también? <span class="faq-icon" aria-hidden="true">+</span></summary>
+            <p>Sí. Muchas empresas en Quito trabajan con clientes u organismos internacionales; construimos sitios bilingües con URL y SEO para cada idioma.</p>
+          </details>
         </div>
       </section>
 
       <!-- CTA Final -->
-      <section class="related-services theme-light" aria-labelledby="related-title">
+      <section class="related-services tone-dark" aria-labelledby="related-title">
         <div class="section-head" data-reveal>
           <div>
             <p class="eyebrow">Sigue explorando</p>
@@ -361,6 +404,7 @@
           <a href="/nosotros">Nosotros</a>
           <a href="/proceso">Proceso de trabajo</a>
           <a href="/blog">Blog</a>
+          <a href="/auditoria-web">Auditoría web gratis</a>
           <a href="/contacto">Contacto</a>
         </div>
 
@@ -368,6 +412,7 @@
           <h2 class="footer-heading">Proyectos & planes</h2>
           <a href="/portafolio">Portafolio</a>
           <a href="/planes">Planes y precios</a>
+          <a href="/cotizador">Cotizador online</a>
           <a href="/productos">Sistemas en venta</a>
           <a href="/diseno-web-cuenca">Diseño web en Cuenca</a>
           <a href="/diseno-web-quito">Diseño web en Quito</a>

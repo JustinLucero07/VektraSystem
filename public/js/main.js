@@ -13,54 +13,39 @@
   var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+  // ---- 0. Pantalla de carga (primera visita de la sesión) ----
+  var loaderActive = root.classList.contains('show-loader');
+  var afterLoader = [];
+  var whenLoaderDone = function (fn) { if (loaderActive) afterLoader.push(fn); else fn(); };
+  if (loaderActive) {
+    var quick = root.classList.contains('loader-quick');
+    var MIN_MS = quick ? 750 : 1750;   // intro completa la 1.ª vez, versión rápida al navegar
+    var MAX_MS = quick ? 2500 : 3200;  // nunca esperar más que esto
+    var finished = false;
+    var finishLoader = function () {
+      if (finished) return;
+      finished = true;
+      try { sessionStorage.setItem('vkIntro', '1'); } catch (e) { /* modo privado */ }
+      root.classList.add('loader-out');
+      setTimeout(function () {
+        root.classList.remove('show-loader', 'loader-out', 'loader-quick');
+        loaderActive = false;
+        afterLoader.forEach(function (fn) { fn(); });
+        afterLoader = [];
+      }, 600);
+    };
+    var scheduleFinish = function () {
+      setTimeout(finishLoader, Math.max(0, MIN_MS - performance.now()));
+    };
+    if (document.readyState === 'complete') scheduleFinish();
+    else window.addEventListener('load', scheduleFinish, { once: true });
+    setTimeout(finishLoader, MAX_MS);
+  }
+
   // ---- 1. Año actual en el footer ----
   var yearEl = document.getElementById('year');
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
-  }
-
-  // ---- 2. Cursor personalizado (solo escritorio con puntero fino) ----
-  if (finePointer && !prefersReducedMotion) {
-    var ring = document.createElement('div');
-    ring.className = 'custom-cursor-ring';
-    ring.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(ring);
-
-    var mouseX = 0, mouseY = 0, ringX = 0, ringY = 0, cursorRunning = false;
-
-    function renderCursor() {
-      ringX += (mouseX - ringX) * 0.28;
-      ringY += (mouseY - ringY) * 0.28;
-      ring.style.transform = 'translate3d(' + ringX + 'px,' + ringY + 'px,0)';
-      if (Math.abs(mouseX - ringX) > 0.1 || Math.abs(mouseY - ringY) > 0.1) {
-        requestAnimationFrame(renderCursor);
-      } else {
-        cursorRunning = false;
-      }
-    }
-
-    window.addEventListener('mousemove', function (e) {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      ring.classList.add('is-visible');
-      if (!cursorRunning) {
-        cursorRunning = true;
-        requestAnimationFrame(renderCursor);
-      }
-    }, { passive: true });
-
-    document.addEventListener('mouseleave', function () { ring.classList.remove('is-visible'); });
-    window.addEventListener('mousedown', function () { ring.classList.add('is-down'); });
-    window.addEventListener('mouseup', function () { ring.classList.remove('is-down'); });
-
-    // Delegación: funciona también con elementos añadidos después
-    var hoverSel = 'a, button, summary, [role="button"], .calc-chip, label';
-    var textSel = 'input, textarea, select';
-    document.addEventListener('mouseover', function (e) {
-      var t = e.target;
-      ring.classList.toggle('is-text', !!t.closest(textSel));
-      ring.classList.toggle('is-hover', !!t.closest(hoverSel) && !t.closest(textSel));
-    });
   }
 
   // ---- 3. Navbar: sombra al hacer scroll ----
@@ -128,6 +113,43 @@
     });
   }
 
+  // ---- Utilidades de formularios ----
+  function setStatus(el, kind, text, linkHref, linkText) {
+    if (!el) return;
+    el.className = 'form-status is-' + kind;
+    el.textContent = text;
+    if (linkHref) {
+      var a = document.createElement('a');
+      a.href = linkHref;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = linkText || 'Escríbenos por WhatsApp';
+      el.appendChild(a);
+    }
+  }
+
+  function submitJSON(url, payload, form, statusEl, onSuccess, fallbackWa) {
+    var btn = form.querySelector('[type="submit"]');
+    if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); }
+    setStatus(statusEl, 'busy', 'Enviando…');
+    fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.httpOk = r.ok; return j; }); })
+      .then(function (res) {
+        if (!res.httpOk || !res.ok) throw new Error(res.error || 'Error');
+        onSuccess(res);
+      })
+      .catch(function (err) {
+        setStatus(statusEl, 'error', (err && err.message && err.message !== 'Failed to fetch' ? err.message + ' ' : 'No pudimos enviar el formulario. ') + 'Puedes enviarlo por WhatsApp: ', fallbackWa || 'https://wa.me/' + WA_NUMBER, 'Abrir WhatsApp');
+      })
+      .then(function () {
+        if (btn) { btn.disabled = false; btn.removeAttribute('aria-busy'); }
+      });
+  }
+
   // ---- 6. Cotizador "Construye tu proyecto" ----
   var calcContainer = document.getElementById('interactive-calc');
   if (calcContainer) {
@@ -135,9 +157,9 @@
     var selectedScope = '';
     var serviceBasePrices = {
       'web': { name: 'Página Web Profesional', price: 95 },
-      'ecommerce': { name: 'Tienda Online E-commerce', price: 175 },
-      'sistema': { name: 'Sistema Gestor Empresarial (ERP)', price: 290 },
-      'app': { name: 'Software / App a Medida', price: 450 }
+      'ecommerce': { name: 'Tienda Online E-commerce', price: 200 },
+      'sistema': { name: 'Sistema Gestor Empresarial (ERP)', price: 600 },
+      'app': { name: 'Software / App a Medida', price: 600 }
     };
 
     var typeChips = calcContainer.querySelectorAll('[data-calc-type]');
@@ -155,6 +177,7 @@
     var stepItems = calcContainer.querySelectorAll('.calc-step-item');
     var touched = { service: true, scope: false, addons: false };
     var lastTotal = null;
+    var calcState = {};
 
     var updateProgress = function () {
       // 01 servicio, 02 tipo, 03 funcionalidades, 04 presupuesto, 05 resumen, 06 solicitar
@@ -188,7 +211,7 @@
       var total = base + addonsTotal;
 
       if (totalAmountEl) {
-        totalAmountEl.textContent = '$' + total;
+        totalAmountEl.textContent = '$' + total.toLocaleString('en-US');
         if (lastTotal !== null && lastTotal !== total && !prefersReducedMotion) {
           totalAmountEl.classList.remove('is-bumping');
           void totalAmountEl.offsetWidth;
@@ -196,7 +219,8 @@
         }
         lastTotal = total;
       }
-      if (originalAmountEl) originalAmountEl.textContent = 'Desde $' + base + ' + extras seleccionados';
+      if (originalAmountEl) originalAmountEl.textContent = 'Base desde $' + base + ' + funcionalidades seleccionadas';
+      calcState = { solucion: currentConfig.name, tipo: selectedScope, funcionalidades: addonsNames.join(', '), total: '$' + total + ' USD (desde)' };
 
       var summaryMsg = currentConfig.name;
       if (addonsNames.length > 0) summaryMsg += ' + ' + addonsNames.join(', ');
@@ -208,7 +232,7 @@
       if (calcWspBtn) {
         var text = 'Hola Vektra Systems, coticé en su sitio web la solución: ' + summaryMsg +
           (selectedScope ? ' (Tipo de proyecto: ' + selectedScope + ')' : '') +
-          ' (Presupuesto base estimado: $' + total + ' USD). Deseo coordinar el alcance técnico y tiempos de entrega.';
+          ' (Presupuesto estimado: desde $' + total + ' USD). Deseo coordinar el alcance técnico y tiempos de entrega.';
         calcWspBtn.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
       }
       updateProgress();
@@ -252,6 +276,38 @@
     });
 
     updateCalc();
+
+    // Enviar el presupuesto por correo
+    var calcEmailForm = document.getElementById('calcEmailForm');
+    if (calcEmailForm) {
+      calcEmailForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var emailInput = document.getElementById('calcEmail');
+        var status = document.getElementById('calcEmailStatus');
+        if (!emailInput.checkValidity() || !emailInput.value.trim()) {
+          emailInput.reportValidity();
+          return;
+        }
+        var payload = {
+          email: emailInput.value.trim(),
+          solucion: calcState.solucion,
+          tipo: calcState.tipo,
+          funcionalidades: calcState.funcionalidades,
+          total: calcState.total,
+          website: calcEmailForm.elements.website.value,
+          page: location.pathname
+        };
+        submitJSON('/api/cotizacion', payload, calcEmailForm, status, function (res) {
+          if (res.emailed) {
+            setStatus(status, 'ok', 'Listo: te enviamos el presupuesto a ' + payload.email + '. Revisa también la carpeta de spam.');
+          } else if (res.notified) {
+            setStatus(status, 'ok', 'Recibido. Te enviaremos el presupuesto a ' + payload.email + ' en horario laboral.');
+          } else {
+            setStatus(status, 'warn', 'No pudimos enviarlo por correo en este momento. ', calcWspBtn && calcWspBtn.href);
+          }
+        });
+      });
+    }
   }
 
   // ---- 7. Filtros de portafolio (/portafolio) ----
@@ -306,35 +362,38 @@
     });
   }
 
-  // ---- 9. Formulario de contacto → WhatsApp ----
-  window.handleContactSubmit = function () {
-    var val = function (id) { return ((document.getElementById(id) || {}).value || '').trim(); };
-    var name = val('cNombre');
-    var empresa = val('cEmpresa');
-    var whatsapp = val('cWhatsApp');
-    var email = val('cEmail');
-    var tipo = val('cTipo') || 'Desarrollo General';
-    var presupuesto = val('cPresupuesto');
-    var mensaje = val('cMensaje');
-
-    var text = 'Hola Vektra Systems, envío mi solicitud de cotización:\n\n' +
-      '• Nombre: ' + name + '\n' +
-      (empresa ? '• Empresa: ' + empresa + '\n' : '') +
-      '• WhatsApp / Tel: ' + whatsapp + '\n' +
-      '• Email: ' + email + '\n' +
-      '• Solución requerida: ' + tipo + '\n' +
-      (presupuesto ? '• Presupuesto estimado: ' + presupuesto + '\n' : '') +
-      '• Detalle del proyecto: ' + mensaje;
-
-    window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
-  };
-
+  // ---- 9. Formulario de contacto → servidor (WhatsApp como respaldo) ----
   var contactForm = document.getElementById('contactForm');
   if (contactForm) {
     contactForm.addEventListener('submit', function (e) {
       e.preventDefault();
       if (typeof contactForm.reportValidity === 'function' && !contactForm.reportValidity()) return;
-      window.handleContactSubmit();
+      var el = contactForm.elements;
+      var v = function (name) { return ((el[name] || {}).value || '').trim(); };
+      var data = {
+        nombre: v('nombre'), empresa: v('empresa'), whatsapp: v('whatsapp'), email: v('email'),
+        tipo: v('tipo'), presupuesto: v('presupuesto'), mensaje: v('mensaje'),
+        website: v('website'), page: location.pathname
+      };
+      var waText = 'Hola Vektra Systems, envío mi solicitud de cotización:\n\n' +
+        '• Nombre: ' + data.nombre + '\n' +
+        (data.empresa ? '• Empresa: ' + data.empresa + '\n' : '') +
+        '• WhatsApp / Tel: ' + data.whatsapp + '\n' +
+        '• Email: ' + data.email + '\n' +
+        '• Solución requerida: ' + data.tipo + '\n' +
+        (data.presupuesto ? '• Presupuesto estimado: ' + data.presupuesto + '\n' : '') +
+        '• Detalle del proyecto: ' + data.mensaje;
+      var waUrl = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(waText);
+      var status = document.getElementById('contactStatus');
+
+      submitJSON('/api/contacto', data, contactForm, status, function (res) {
+        if (res.notified) {
+          contactForm.reset();
+          setStatus(status, 'ok', '¡Gracias, ' + data.nombre.split(' ')[0] + '! Recibimos tu solicitud y te responderemos en menos de 2 horas hábiles. ¿Lo quieres más rápido? ', waUrl, 'Escríbenos por WhatsApp');
+        } else {
+          setStatus(status, 'warn', 'Recibimos tus datos. Para atenderte de inmediato, envíanos también la solicitud por WhatsApp: ', waUrl, 'Abrir WhatsApp');
+        }
+      }, waUrl);
     });
   }
 
@@ -413,6 +472,273 @@
     });
   }
 
+  // ---- 16. Auditoría web gratuita (/auditoria-web) ----
+  var auditForm = document.getElementById('auditForm');
+  if (auditForm) {
+    var auditLoading = document.getElementById('auditLoading');
+    var auditLoadingStep = document.getElementById('auditLoadingStep');
+    var auditError = document.getElementById('auditError');
+    var auditResults = document.getElementById('auditResults');
+    var auditSteps = [
+      'Cargando la página como lo haría un visitante',
+      'Midiendo cuánto tarda en verse el contenido',
+      'Revisando el SEO y la accesibilidad',
+      'Buscando qué se puede mejorar'
+    ];
+    var gradeOf = function (n) { return n >= 90 ? 'good' : n >= 50 ? 'avg' : 'bad'; };
+
+    var params = new URLSearchParams(location.search);
+    if (params.get('url')) document.getElementById('auditUrl').value = params.get('url');
+
+    auditForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = document.getElementById('auditUrl');
+      var url = input.value.trim();
+      if (!url) { input.focus(); return; }
+      var strategy = auditForm.querySelector('input[name="strategy"]:checked').value;
+      var btn = auditForm.querySelector('[type="submit"]');
+
+      btn.disabled = true;
+      auditError.hidden = true;
+      auditResults.hidden = true;
+      auditLoading.hidden = false;
+      var stepIndex = 0;
+      auditLoadingStep.textContent = auditSteps[0];
+      var stepTimer = setInterval(function () {
+        stepIndex = Math.min(stepIndex + 1, auditSteps.length - 1);
+        auditLoadingStep.textContent = auditSteps[stepIndex];
+      }, 7000);
+
+      fetch('/api/auditoria?url=' + encodeURIComponent(url) + '&strategy=' + strategy)
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (!data.ok) throw new Error(data.error || 'No pudimos analizar el sitio.');
+          renderAudit(data);
+          try { history.replaceState(null, '', '?url=' + encodeURIComponent(url)); } catch (err) { /* sin historial */ }
+        })
+        .catch(function (err) {
+          auditError.textContent = err.message && err.message !== 'Failed to fetch' ? err.message : 'No pudimos conectar con el servicio. Intenta de nuevo.';
+          auditError.hidden = false;
+        })
+        .then(function () {
+          clearInterval(stepTimer);
+          auditLoading.hidden = true;
+          btn.disabled = false;
+        });
+    });
+
+    var renderAudit = function (data) {
+      document.getElementById('auditResultUrl').textContent = data.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+      document.getElementById('auditResultDevice').textContent = 'Análisis en ' + (data.strategy === 'desktop' ? 'computadora' : 'celular') + ' · Datos de Google PageSpeed Insights';
+
+      Object.keys(data.scores).forEach(function (k) {
+        var el = auditResults.querySelector('[data-score="' + k + '"]');
+        var v = data.scores[k];
+        if (!el) return;
+        el.querySelector('b').textContent = v === null ? '–' : v;
+        el.className = 'audit-score is-' + (v === null ? 'na' : gradeOf(v));
+        el.style.setProperty('--val', v === null ? 0 : v);
+      });
+
+      Object.keys(data.metrics).forEach(function (k) {
+        var el = auditResults.querySelector('[data-metric="' + k + '"]');
+        var m = data.metrics[k];
+        if (!el || !m) return;
+        var dd = el.querySelector('dd');
+        dd.textContent = m.value || '–';
+        dd.className = 'is-' + (m.score === null ? 'na' : gradeOf(Math.round(m.score * 100)));
+      });
+
+      var opps = document.getElementById('auditOpps');
+      opps.textContent = '';
+      if (!data.opportunities.length) {
+        var li = document.createElement('li');
+        li.textContent = 'No encontramos mejoras importantes de velocidad. ¡Buen trabajo!';
+        opps.appendChild(li);
+      }
+      data.opportunities.forEach(function (o) {
+        var li = document.createElement('li');
+        li.textContent = o.title;
+        if (o.savings) {
+          var small = document.createElement('small');
+          small.textContent = ' ' + o.savings;
+          li.appendChild(small);
+        }
+        opps.appendChild(li);
+      });
+
+      var perf = data.scores.performance;
+      document.getElementById('auditVerdict').textContent =
+        perf === null ? '¿Quieres que revisemos tu sitio?' :
+        perf >= 90 ? 'Tu sitio está rápido. ¿Revisamos el resto?' :
+        perf >= 50 ? 'Tu sitio puede ser bastante más rápido.' :
+        'Tu sitio está perdiendo visitas por lentitud.';
+
+      var s = data.scores;
+      var msg = 'Hola Vektra Systems, hice la auditoría gratuita de ' + data.url +
+        ' (' + (data.strategy === 'desktop' ? 'computadora' : 'celular') + '): velocidad ' + s.performance +
+        ', SEO ' + s.seo + ', accesibilidad ' + s.accessibility + ', buenas prácticas ' + s.bestPractices +
+        '. Quiero un diagnóstico y propuesta para mejorarla.';
+      document.getElementById('auditWsp').href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+
+      auditResults.hidden = false;
+      auditResults.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+    };
+  }
+
+  // ---- 17. Movimiento e interacción (v6) ----
+  (function motionLayer() {
+    var body = document.body;
+
+    // 17a. Barra de progreso de lectura
+    var progress = document.createElement('div');
+    progress.className = 'scroll-progress';
+    progress.setAttribute('aria-hidden', 'true');
+    body.appendChild(progress);
+
+    // 17b. Botón "volver arriba"
+    var toTop = document.createElement('button');
+    toTop.type = 'button';
+    toTop.className = 'to-top';
+    toTop.setAttribute('aria-label', 'Volver arriba');
+    toTop.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+    toTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    });
+    body.appendChild(toTop);
+
+    // 17c. Nav que se esconde al bajar y aparece al subir
+    var navEl = document.querySelector('.nav');
+    var lastY = window.scrollY;
+    var ticking = false;
+    var onScroll = function () {
+      var y = window.scrollY;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+      toTop.classList.toggle('is-visible', y > 900);
+      if (navEl && !body.classList.contains('menu-open')) {
+        var hide = y > 320 && y > lastY + 4;
+        var show = y < lastY - 4 || y <= 320;
+        if (hide) body.classList.add('nav-hidden');
+        else if (show) body.classList.remove('nav-hidden');
+      }
+      lastY = y;
+      ticking = false;
+    };
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+    }, { passive: true });
+    onScroll();
+
+    // 17d. Brillo que sigue al puntero en tarjetas
+    if (finePointer) {
+      var spotSel = '.work-card, .blog-card, .plan-mini, .product-teaser, .testimonial-card, .service-card, .case-card, .proof-founder, .needs-card, .related-card, .audit-score, .blog-featured, .contact-channel-card, .pv2-module, .pv2-pick, .pf-card';
+      document.querySelectorAll(spotSel).forEach(function (card) {
+        if (card.querySelector(':scope > .spot')) return;
+        var spot = document.createElement('span');
+        spot.className = 'spot';
+        spot.setAttribute('aria-hidden', 'true');
+        card.classList.add('spot-host');
+        card.appendChild(spot);
+        card.addEventListener('pointermove', function (e) {
+          var r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+      });
+    }
+
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) return;
+
+    // 17e. Contadores animados en cifras
+    var counters = document.querySelectorAll('.stats-band strong, .hero-stats strong');
+    var countIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        countIO.unobserve(entry.target);
+        var el = entry.target;
+        var m = el.textContent.trim().match(/^(\D*)(\d+)(.*)$/);
+        if (!m) return;
+        var target = parseInt(m[2], 10);
+        var start = null;
+        var dur = 1100 + Math.min(target, 100) * 4;
+        var step = function (t) {
+          if (start === null) start = t;
+          var p = Math.min(1, (t - start) / dur);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = m[1] + Math.round(target * eased) + m[3];
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (el) {
+      if (/^\D*\d+/.test(el.textContent.trim())) countIO.observe(el);
+    });
+
+    // 17f. Títulos que aparecen palabra por palabra
+    var splitWords = function (node, counter) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+        if (child.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            var w = document.createElement('span');
+            w.className = 'w';
+            w.style.setProperty('--w', counter.i++);
+            w.textContent = part;
+            frag.appendChild(w);
+          });
+          child.parentNode.replaceChild(frag, child);
+        } else if (child.nodeType === 1 && child.tagName !== 'BR') {
+          var cs = window.getComputedStyle(child);
+          if (cs.backgroundClip === 'text' || cs.webkitBackgroundClip === 'text') {
+            // Texto con degradado: se anima como bloque para no romper el recorte
+            child.classList.add('w');
+            child.style.setProperty('--w', counter.i++);
+          } else {
+            splitWords(child, counter);
+          }
+        }
+      });
+    };
+    var titles = document.querySelectorAll('main .section-title, .final-cta-title');
+    var titleIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        titleIO.unobserve(entry.target);
+      });
+    }, { threshold: 0.3, rootMargin: '0px 0px -6% 0px' });
+    titles.forEach(function (t) {
+      if (t.closest('.hero')) return;
+      t.setAttribute('aria-label', t.textContent.replace(/\s+/g, ' ').trim());
+      splitWords(t, { i: 0 });
+      t.querySelectorAll('.w').forEach(function (w) { w.setAttribute('aria-hidden', 'true'); });
+      t.classList.add('split-title');
+      titleIO.observe(t);
+    });
+
+    // 17g. Resaltar la sección activa en índices (artículos y productos)
+    var spyLinks = document.querySelectorAll('.post-toc a[href^="#"], .product-subnav a[href^="#"]');
+    if (spyLinks.length) {
+      var map = {};
+      spyLinks.forEach(function (a) {
+        var target = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+        if (target) map[target.id] = (map[target.id] || []).concat(a);
+      });
+      var spyIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          spyLinks.forEach(function (a) { a.classList.remove('is-active'); });
+          (map[entry.target.id] || []).forEach(function (a) { a.classList.add('is-active'); });
+        });
+      }, { rootMargin: '-35% 0px -55% 0px' });
+      Object.keys(map).forEach(function (id) { spyIO.observe(document.getElementById(id)); });
+    }
+  })();
+
   // ---- 15. Reveal al hacer scroll + línea de tiempo del proceso ----
   var revealEls = document.querySelectorAll('[data-reveal], [data-reveal-stagger]');
   document.querySelectorAll('[data-reveal-stagger]').forEach(function (group) {
@@ -441,7 +767,9 @@
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
 
-  revealEls.forEach(function (el) { revealObserver.observe(el); });
+  whenLoaderDone(function () {
+    revealEls.forEach(function (el) { revealObserver.observe(el); });
+  });
 
   if (timeline) {
     var steps = timeline.querySelectorAll('.process-step');

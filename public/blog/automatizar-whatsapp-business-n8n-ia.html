@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="theme-color" content="#0c1428">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automatizar WhatsApp Business con n8n e IA | Vektra Systems</title>
+  <meta name="description" content="Guía práctica para conectar la API oficial de WhatsApp con n8n e inteligencia artificial: qué necesitas, cuánto cuesta, un flujo de ejemplo y los errores que conviene evitar.">
+  <meta name="author" content="Justin Lucero">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://vektrasystems.com/blog/automatizar-whatsapp-business-n8n-ia">
+  <meta property="og:locale" content="es_EC">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vektra Systems">
+  <meta property="og:url" content="https://vektrasystems.com/blog/automatizar-whatsapp-business-n8n-ia">
+  <meta property="og:title" content="Automatizar WhatsApp Business con n8n e IA">
+  <meta property="og:description" content="Guía práctica para conectar la API oficial de WhatsApp con n8n e inteligencia artificial: qué necesitas, cuánto cuesta, un flujo de ejemplo y los errores que conviene evitar.">
+  <meta property="og:image" content="https://vektrasystems.com/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="2026-10-14">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Automatizar WhatsApp Business con n8n e IA">
+  <meta name="twitter:description" content="Guía práctica para conectar la API oficial de WhatsApp con n8n e inteligencia artificial: qué necesitas, cuánto cuesta, un flujo de ejemplo y los errores que conviene evitar.">
+  <meta name="twitter:image" content="https://vektrasystems.com/img/og-image.jpg">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/icons/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://vektrasystems.com/blog/automatizar-whatsapp-business-n8n-ia#article",
+      "headline": "Cómo automatizar WhatsApp Business con n8n e IA sin pagar licencias abusivas",
+      "description": "Guía práctica para conectar la API oficial de WhatsApp con n8n e inteligencia artificial: qué necesitas, cuánto cuesta, un flujo de ejemplo y los errores que conviene evitar.",
+      "datePublished": "2026-10-14",
+      "dateModified": "2026-10-14",
+      "inLanguage": "es",
+      "mainEntityOfPage": "https://vektrasystems.com/blog/automatizar-whatsapp-business-n8n-ia",
+      "image": "https://vektrasystems.com/img/og-image.jpg",
+      "author": {
+        "@type": "Person",
+        "@id": "https://vektrasystems.com/nosotros#justin-lucero",
+        "name": "Justin Lucero",
+        "url": "https://vektrasystems.com/nosotros"
+      },
+      "publisher": {
+        "@id": "https://vektrasystems.com/#organization",
+        "@type": "Organization",
+        "name": "Vektra Systems",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://vektrasystems.com/img/logo-dark.png"
+        }
+      },
+      "keywords": "WhatsApp Cloud API, n8n, IA, CRM"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://vektrasystems.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://vektrasystems.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Cómo automatizar WhatsApp Business con n8n e IA sin pagar licencias abusivas",
+          "item": "https://vektrasystems.com/blog/automatizar-whatsapp-business-n8n-ia"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script>(function(d){d.classList.add('js');try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('show-loader');if(sessionStorage.getItem('vkIntro'))d.classList.add('loader-quick')}}catch(e){}})(document.documentElement)</script>
+</head>
+<body>
+
+<div class="site-loader" aria-hidden="true" hidden>
+  <div class="ld-inner">
+    <img class="ld-logo" src="/img/loader.svg" alt="" width="764" height="426" decoding="async">
+    <p class="ld-word"><span>VEKTRA</span> <span>SYSTEMS</span></p>
+    <span class="ld-bar"><i></i></span>
+  </div>
+</div>
+
+
+  <div class="wrap">
+
+    <!-- Header Navigation (Preserving #0c1428 navy) -->
+    <header class="nav">
+      <a href="/" class="logo" aria-label="Vektra Systems — Inicio">
+        <img src="/img/logo-dark.webp" alt="Vektra Systems" class="logo-img" width="67" height="44">
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+        <a href="/">Inicio</a>
+        <a href="/servicios">Servicios</a>
+        <a href="/productos">Productos <span class="nav-badge-new">Venta</span></a>
+        <a href="/planes">Planes</a>
+        <a href="/portafolio">Portafolio</a>
+        <a href="/proceso">Proceso</a>
+        <a href="/nosotros">Nosotros</a>
+        <a href="/blog" class="active" aria-current="page">Blog</a>
+        <a href="/contacto">Contacto</a>
+        <div class="nav-mobile-cta">
+          <a href="/contacto" class="btn btn-primary">Cotizar proyecto <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="https://wa.me/593992555864?text=Hola%20Vektra%20Systems,%20quiero%20cotizar%20un%20proyecto%20para%20mi%20negocio" class="btn btn-whatsapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.7 1.5 5.2L2 22l4.9-1.3C8.4 21.5 10.1 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.7 0-3.4-.5-4.8-1.3l-.3-.2-3.2.8.9-3.1-.2-.3C3.6 14.5 3 13.3 3 12c0-4.9 4.1-9 9-9s9 4.1 9 9-4.1 9-9 9z"/><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg> Hablar por WhatsApp</a>
+        </div>
+      </nav>
+
+      <div class="nav-cta-wrap">
+        <a href="/contacto" class="btn btn-primary">Cotizar proyecto</a>
+        <button class="burger" id="burger" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content">
+
+    <nav class="breadcrumb" aria-label="Miga de pan">
+      <div class="container">
+        <a href="/">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <a href="/blog">Blog</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Automatización &amp; IA</span>
+      </div>
+    </nav>
+
+    <article class="post theme-light">
+      <header class="post-header">
+        <a href="/blog" class="post-cat">Automatización &amp; IA</a>
+        <h1 class="post-title">Cómo automatizar WhatsApp Business con n8n e IA sin pagar licencias abusivas</h1>
+        <p class="post-lead">Guía práctica para conectar la API oficial de WhatsApp con n8n e inteligencia artificial: qué necesitas, cuánto cuesta, un flujo de ejemplo y los errores que conviene evitar.</p>
+        <div class="post-meta">
+          <img src="/img/justin-lucero-avatar.webp" alt="" width="40" height="40">
+          <span><a href="/nosotros#ceo-title"><strong>Ing. Justin Lucero</strong></a><small><time datetime="2026-10-14">14 de octubre de 2026</time> · 7 min de lectura</small></span>
+        </div>
+      </header>
+
+      <div class="post-layout">
+        <aside class="post-toc" aria-label="Índice del artículo">
+          <p class="post-toc-title">En este artículo</p>
+          <ol>
+            <li><a href="#las-piezas-que-necesitas">Las piezas que necesitas</a></li>
+            <li><a href="#cuanto-cuesta-realmente">Cuánto cuesta realmente</a></li>
+            <li><a href="#un-flujo-de-ejemplo-atender-y-calificar-prospectos">Un flujo de ejemplo: atender y calificar prospectos</a></li>
+            <li><a href="#errores-comunes">Errores comunes</a></li>
+            <li><a href="#lo-construyes-tu-o-lo-encargas">¿Lo construyes tú o lo encargas?</a></li>
+          </ol>
+        </aside>
+
+        <div class="post-body prose">
+<p>Si tu negocio recibe decenas de mensajes de WhatsApp al día preguntando lo mismo (precios, horarios, disponibilidad), una automatización bien hecha puede responder al instante, registrar al cliente y avisarte solo cuando de verdad hace falta una persona.</p>
+<p>Muchos servicios de “chatbots” cobran mensualidades altas por algo que puedes construir con herramientas abiertas. Así lo hacemos nosotros.</p>
+
+<h2 id="las-piezas-que-necesitas">Las piezas que necesitas</h2>
+<ul>
+  <li><strong>WhatsApp Business Platform (Cloud API)</strong> de Meta: es la vía oficial para que un sistema envíe y reciba mensajes. No uses aplicaciones que “simulan” WhatsApp Web: Meta puede bloquear el número.</li>
+  <li><strong>n8n</strong>: una herramienta de automatización visual. Puedes instalarla en tu propio servidor, sin pagar por cada flujo ni por cada ejecución.</li>
+  <li><strong>Un modelo de IA</strong> (por ejemplo, Claude o GPT) para entender lo que escribe el cliente y redactar respuestas.</li>
+  <li><strong>Tu fuente de datos</strong>: Google Sheets, tu CRM o la base de datos de tu sistema.</li>
+</ul>
+
+<h2 id="cuanto-cuesta-realmente">Cuánto cuesta realmente</h2>
+<ul>
+  <li><strong>Meta</strong> cobra por los mensajes de plantilla que tu negocio inicia (recordatorios, promociones, avisos). Las respuestas dentro de la ventana de atención de 24 horas que abre el cliente tienen condiciones más favorables. Revisa la tabla de precios vigente de Meta para Ecuador, porque la cambian periódicamente.</li>
+  <li><strong>n8n autoalojado</strong>: el costo es el servidor. Un VPS modesto suele ser suficiente para una pyme.</li>
+  <li><strong>IA</strong>: se paga por uso. Para clasificar y responder mensajes cortos, el costo mensual de una pyme suele ser bajo, pero conviene ponerle un límite de gasto.</li>
+</ul>
+
+<h2 id="un-flujo-de-ejemplo-atender-y-calificar-prospectos">Un flujo de ejemplo: atender y calificar prospectos</h2>
+<ol>
+  <li><strong>Mensaje entrante:</strong> WhatsApp envía el mensaje a un webhook de n8n.</li>
+  <li><strong>Clasificación:</strong> la IA identifica la intención: pregunta de precio, agendar cita, reclamo u otro.</li>
+  <li><strong>Respuesta automática:</strong> si es una pregunta frecuente, responde con información de tu base de datos (precios reales, no inventados).</li>
+  <li><strong>Registro:</strong> guarda nombre, número e interés en tu CRM o Google Sheets.</li>
+  <li><strong>Escalamiento:</strong> si es un reclamo o un cliente listo para comprar, te avisa a ti o a tu vendedor con un resumen.</li>
+</ol>
+<p>Este mismo esquema sirve para recordatorios de citas en clínicas, avisos de “tu vehículo está listo” en talleres o confirmaciones de pedido en tiendas.</p>
+
+<h2 id="errores-comunes">Errores comunes</h2>
+<ul>
+  <li><strong>Dejar que la IA invente.</strong> El modelo debe responder solo con datos de tu negocio. Si no sabe, debe pasar la conversación a una persona.</li>
+  <li><strong>Enviar promociones sin permiso.</strong> Además de molestar, Meta puede bajar la calidad de tu número. Pide consentimiento y ofrece cómo darse de baja.</li>
+  <li><strong>No guardar el historial.</strong> Cada conversación es información comercial valiosa; regístrala.</li>
+  <li><strong>No cumplir la protección de datos.</strong> En Ecuador la LOPDP regula cómo tratas los datos de tus clientes: informa para qué los usas y protégelos.</li>
+</ul>
+
+<h2 id="lo-construyes-tu-o-lo-encargas">¿Lo construyes tú o lo encargas?</h2>
+<p>Si tienes perfil técnico, n8n tiene buena documentación y una comunidad activa. Si prefieres que funcione desde el primer día, lo instalamos en tu servidor y te entregamos los flujos documentados, sin licencias mensuales con nosotros.</p>
+
+          <aside class="post-cta" aria-label="Siguiente paso">
+            <p class="post-cta-title">¿Quieres aplicarlo en tu negocio?</p>
+            <p>Te orientamos sin costo y con precio cerrado antes de empezar.</p>
+            <div class="post-cta-actions">
+              <a href="/automatizaciones" class="btn btn-primary">Ver automatizaciones <svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a href="https://wa.me/593992555864?text=Hola%20Ing.%20Justin%2C%20le%C3%AD%20el%20art%C3%ADculo%20%22C%C3%B3mo%20automatizar%20WhatsApp%20Business%20con%20n8n%20e%20IA%20sin%20pagar%20licencias%20abusivas%22%20y%20quiero%20hacer%20una%20consulta" class="btn btn-whatsapp" target="_blank" rel="noopener">Preguntar por WhatsApp</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </article>
+
+    <section class="post-related" aria-labelledby="related-title">
+      <div class="container">
+        <h2 id="related-title" class="section-title">Sigue <em>leyendo.</em></h2>
+        <div class="blog-grid">
+        <article class="blog-card" data-category="software" data-reveal>
+          <div class="blog-card-meta">
+            <span class="blog-card-cat">Arquitectura &amp; Código</span>
+            <span>8 min de lectura</span>
+          </div>
+          <h3 class="blog-card-title"><a href="/blog/cuanto-cuesta-una-pagina-web-en-ecuador">Cuánto cuesta una página web en Ecuador en 2026: precios reales, hosting y costos ocultos</a></h3>
+          <p class="blog-card-desc">Rangos de precio reales para landing pages, sitios corporativos, tiendas online y sistemas en Ecuador, qué incluye cada uno y los costos ocultos que conviene preguntar antes de contratar.</p>
+          <div class="spec-tech-tags"><span>Precios</span><span>Hosting</span><span>Dominio</span><span>ROI</span></div>
+          <span class="link-arrow blog-card-more" aria-hidden="true">Leer artículo <svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </article>
+        <article class="blog-card" data-category="ecommerce" data-reveal>
+          <div class="blog-card-meta">
+            <span class="blog-card-cat">E-commerce &amp; Pagos</span>
+            <span>7 min de lectura</span>
+          </div>
+          <h3 class="blog-card-title"><a href="/blog/payphone-vs-kushki-vs-deuna">Payphone vs Kushki vs Deuna vs Datafast: ¿qué pasarela de pagos conviene para tu tienda en Ecuador?</a></h3>
+          <p class="blog-card-desc">Comparativa práctica de las pasarelas de pago más usadas en Ecuador: cómo cobran, qué tipo de negocio atienden, pagos diferidos, liquidación e integración con tu tienda online.</p>
+          <div class="spec-tech-tags"><span>Payphone</span><span>Kushki</span><span>Deuna</span><span>Datafast</span></div>
+          <span class="link-arrow blog-card-more" aria-hidden="true">Leer artículo <svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </article>
+        <article class="blog-card" data-category="software" data-reveal>
+          <div class="blog-card-meta">
+            <span class="blog-card-cat">Arquitectura &amp; Código</span>
+            <span>6 min de lectura</span>
+          </div>
+          <h3 class="blog-card-title"><a href="/blog/wordpress-vs-codigo-a-medida">WordPress vs código a medida: cuándo conviene cada opción para tu empresa</a></h3>
+          <p class="blog-card-desc">Una comparación honesta entre construir tu web con WordPress o con código a medida: costo inicial, mantenimiento, velocidad, seguridad y en qué casos cada opción es la correcta.</p>
+          <div class="spec-tech-tags"><span>WordPress</span><span>Código a medida</span><span>Core Web Vitals</span><span>Seguridad</span></div>
+          <span class="link-arrow blog-card-more" aria-hidden="true">Leer artículo <svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    </main>
+
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="footer-logo" aria-label="Vektra Systems — Inicio">
+            <img src="/img/logo-dark.webp" alt="Vektra Systems" class="footer-logo-img" width="80" height="52" loading="lazy">
+          </a>
+          <p>Ingeniería de software, diseño web y ecosistemas digitales de alta precisión para empresas en Ecuador, Latinoamérica y el mundo.</p>
+          <div class="footer-social">
+            <a href="https://wa.me/593992555864" target="_blank" rel="noopener" aria-label="WhatsApp de Vektra Systems">WhatsApp</a>
+            <a href="https://www.instagram.com/vektrasystems" target="_blank" rel="noopener" aria-label="Instagram de Vektra Systems">Instagram</a>
+            <a href="https://www.facebook.com/share/1KFxr21v6R/" target="_blank" rel="noopener" aria-label="Facebook de Vektra Systems">Facebook</a>
+            <a href="mailto:info@vektrasystems.com" aria-label="Enviar correo a Vektra Systems">Email</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Servicios</h2>
+          <a href="/diseno-web">Diseño web</a>
+          <a href="/rediseno-web">Rediseño web</a>
+          <a href="/software-a-medida">Software a medida</a>
+          <a href="/ecommerce">E-commerce</a>
+          <a href="/sistemas-empresariales">Sistemas empresariales</a>
+          <a href="/automatizaciones">Automatizaciones</a>
+          <a href="/aplicaciones">Apps a medida</a>
+          <a href="/seo">Posicionamiento SEO</a>
+          <a href="/mantenimiento-web">Soporte y mantenimiento</a>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Empresa</h2>
+          <a href="/nosotros">Nosotros</a>
+          <a href="/proceso">Proceso de trabajo</a>
+          <a href="/blog">Blog</a>
+          <a href="/auditoria-web">Auditoría web gratis</a>
+          <a href="/contacto">Contacto</a>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Proyectos & planes</h2>
+          <a href="/portafolio">Portafolio</a>
+          <a href="/planes">Planes y precios</a>
+          <a href="/cotizador">Cotizador online</a>
+          <a href="/productos">Sistemas en venta</a>
+          <a href="/diseno-web-cuenca">Diseño web en Cuenca</a>
+          <a href="/diseno-web-quito">Diseño web en Quito</a>
+          <a href="/diseno-web-guayaquil">Diseño web en Guayaquil</a>
+          <a href="/desarrollo-web-estados-unidos">Desarrollo web en EE.UU.</a>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Contacto</h2>
+          <a href="https://wa.me/593992555864" target="_blank" rel="noopener">+593 99 255 5864</a>
+          <a href="mailto:info@vektrasystems.com">info@vektrasystems.com</a>
+          <span class="footer-static">Cuenca · Ecuador · Remoto</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Vektra Systems. Todos los derechos reservados.</span>
+        <div class="footer-legal-links">
+          <a href="/politica-privacidad">Política de privacidad</a>
+          <a href="/terminos">Términos y condiciones</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Floating WhatsApp CTA -->
+  <a href="https://wa.me/593992555864?text=Hola%20Vektra%20Systems,%20leí%20su%20blog" class="float-whatsapp" target="_blank" rel="noopener" aria-label="Escribir a un ingeniero por WhatsApp">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.7 1.5 5.2L2 22l4.9-1.3C8.4 21.5 10.1 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.7 0-3.4-.5-4.8-1.3l-.3-.2-3.2.8.9-3.1-.2-.3C3.6 14.5 3 13.3 3 12c0-4.9 4.1-9 9-9s9 4.1 9 9-4.1 9-9 9z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <nav class="mobile-cta-bar" aria-label="Acciones rápidas">
+    <a href="/contacto" class="btn btn-primary">Cotizar proyecto</a>
+    <a href="https://wa.me/593992555864?text=Hola%20Vektra%20Systems,%20quiero%20cotizar%20un%20proyecto" class="btn btn-whatsapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.7 1.5 5.2L2 22l4.9-1.3C8.4 21.5 10.1 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.7 0-3.4-.5-4.8-1.3l-.3-.2-3.2.8.9-3.1-.2-.3C3.6 14.5 3 13.3 3 12c0-4.9 4.1-9 9-9s9 4.1 9 9-4.1 9-9 9z"/></svg> WhatsApp</a>
+  </nav>
+
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

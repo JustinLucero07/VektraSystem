@@ -7,7 +7,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nosotros · Ing. Justin Lucero, CEO | Vektra Systems Cuenca</title>
   <meta name="description" content="Conoce a Vektra Systems y a su CEO, el Ing. Justin Lucero: ingeniería en diseño web, sistemas a medida, Odoo, IA y automatización desde Cuenca, Ecuador.">
-  <meta name="keywords" content="vektra systems, justin lucero, empresa de software cuenca, ingeniero en sistemas cuenca, desarrollador web cuenca">
   <meta name="author" content="Vektra Systems">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="geo.region" content="EC-A">
@@ -22,18 +21,19 @@
   <meta property="og:url" content="https://vektrasystems.com/nosotros">
   <meta property="og:title" content="Nosotros · Ing. Justin Lucero, CEO | Vektra Systems Cuenca">
   <meta property="og:description" content="Conoce a Vektra Systems y a su CEO, el Ing. Justin Lucero: ingeniería en diseño web, sistemas a medida, Odoo, IA y automatización desde Cuenca, Ecuador.">
-  <meta property="og:image" content="https://vektrasystems.com/img/hero-nosotros.webp">
+  <meta property="og:image" content="https://vektrasystems.com/img/og/nosotros.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Nosotros · Ing. Justin Lucero, CEO | Vektra Systems Cuenca">
   <meta name="twitter:description" content="Conoce a Vektra Systems y a su CEO, el Ing. Justin Lucero: ingeniería en diseño web, sistemas a medida, Odoo, IA y automatización desde Cuenca, Ecuador.">
-  <meta name="twitter:image" content="https://vektrasystems.com/img/hero-nosotros.webp">
+  <meta name="twitter:image" content="https://vektrasystems.com/img/og/nosotros.jpg">
 
   <link rel="shortcut icon" href="/favicon.ico">
-  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon.png">
-  <link rel="apple-touch-icon" href="/img/favicon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/icons/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -87,19 +87,20 @@
     ]
   }
   </script>
-  <script>document.documentElement.classList.add('js')</script>
+  <script>(function(d){d.classList.add('js');try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('show-loader');if(sessionStorage.getItem('vkIntro'))d.classList.add('loader-quick')}}catch(e){}})(document.documentElement)</script>
 </head>
 
 <body>
 
-  <aside class="top-bar" aria-label="Aviso corporativo">
-    <span>Equipo con base en Cuenca, Ecuador, brindando soporte presencial y remoto a empresas de todo el país</span>
-    <span aria-hidden="true">·</span>
-    <a href="https://wa.me/593992555864?text=Hola%20Vektra%20Systems,%20quiero%20conocer%20mas%20sobre%20su%20equipo"
-      class="top-bar-link" target="_blank" rel="noopener">
-      Conocer al equipo <svg class="svg-icon" width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
-    </a>
-  </aside>
+<div class="site-loader" aria-hidden="true" hidden>
+  <div class="ld-inner">
+    <img class="ld-logo" src="/img/loader.svg" alt="" width="764" height="426" decoding="async">
+    <p class="ld-word"><span>VEKTRA</span> <span>SYSTEMS</span></p>
+    <span class="ld-bar"><i></i></span>
+  </div>
+</div>
+
+
 
   <div class="wrap">
 
@@ -126,7 +127,7 @@
       </nav>
 
       <div class="nav-cta-wrap">
-        <a href="https://wa.me/593992555864?text=Hola%20Vektra%20Systems,%20quiero%20cotizar%20un%20proyecto%20para%20mi%20negocio" class="btn btn-primary" target="_blank" rel="noopener">Cotizar proyecto</a>
+        <a href="/contacto" class="btn btn-primary">Cotizar proyecto</a>
         <button class="burger" id="burger" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navLinks">
           <span></span><span></span><span></span>
         </button>
@@ -161,7 +162,7 @@
       </section>
 
       <!-- QUIÉNES SOMOS / QUÉ HACEMOS -->
-      <section class="theme-light bg-white" aria-labelledby="about-who-title">
+      <section class="theme-light" aria-labelledby="about-who-title">
         <p class="eyebrow" data-reveal>Quiénes somos</p>
         <h2 id="about-who-title" class="sr-only">Quiénes somos y qué hacemos</h2>
         <p class="statement" data-reveal>No somos una agencia publicitaria que descarga plantillas genéricas. <span class="dim">Somos un equipo de ingeniería que diseña, programa y acompaña cada proyecto con código propio, precios claros y soporte directo.</span></p>
@@ -186,7 +187,7 @@
       </section>
 
       <!-- LIDERAZGO / CEO -->
-      <section class="bg-ink tex-grid ceo-section" aria-labelledby="ceo-title">
+      <section class="tex-grid ceo-section tone-dark" aria-labelledby="ceo-title">
         <div class="ceo-layout">
           <div class="ceo-card" data-reveal>
             <div class="ceo-avatar"><img src="/img/justin-lucero.webp" alt="Ing. Justin Lucero, CEO de Vektra Systems" width="720" height="900" loading="lazy"></div>
@@ -238,7 +239,7 @@
       </section>
 
       <!-- FILOSOFÍA / VALORES -->
-      <section class="bg-midnight" aria-labelledby="about-pillars-title">
+      <section class="theme-light" aria-labelledby="about-pillars-title">
         <div class="section-head" data-reveal>
           <div>
             <p class="eyebrow">Nuestros pilares</p>
@@ -291,7 +292,7 @@
       </section>
 
       <!-- TECNOLOGÍA -->
-      <section class="tech-stack-section divider-top" aria-labelledby="about-stack-title">
+      <section class="tech-stack-section divider-top tone-dark" aria-labelledby="about-stack-title">
         <div class="section-head" data-reveal>
           <div>
             <p class="eyebrow">Tecnología</p>
@@ -377,6 +378,7 @@
           <a href="/nosotros">Nosotros</a>
           <a href="/proceso">Proceso de trabajo</a>
           <a href="/blog">Blog</a>
+          <a href="/auditoria-web">Auditoría web gratis</a>
           <a href="/contacto">Contacto</a>
         </div>
 
@@ -384,6 +386,7 @@
           <h2 class="footer-heading">Proyectos & planes</h2>
           <a href="/portafolio">Portafolio</a>
           <a href="/planes">Planes y precios</a>
+          <a href="/cotizador">Cotizador online</a>
           <a href="/productos">Sistemas en venta</a>
           <a href="/diseno-web-cuenca">Diseño web en Cuenca</a>
           <a href="/diseno-web-quito">Diseño web en Quito</a>

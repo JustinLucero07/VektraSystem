@@ -5,17 +5,47 @@ Sitio web de Vektra Systems: Node.js + Express sirviendo un frontend estático (
 ## Estructura
 
 ```
-server.js           → servidor Express (sirve la carpeta public/)
+server.js              → servidor Express: compresión, caché, seguridad, URLs limpias y API
 package.json
+content/blog/*.html    → artículos del blog (fuente)
+scripts/build-blog.js  → genera public/blog/*.html, el listado y el sitemap
 public/
-  index.html         → todo el contenido del sitio
+  *.html               → páginas del sitio
+  blog/*.html          → artículos generados (no editar a mano)
+  en/                  → páginas en inglés
   css/style.css
-  js/main.js         → reveal, cotizador, filtros, menú móvil
-  img/                → imágenes del sitio
-  robots.txt
-  sitemap.xml
-design-reference/    → mockup y capturas originales (no se sube al sitio ni al repo)
+  js/main.js           → menú, cotizador, formularios, auditoría, filtros
+  img/                 → imágenes (img/og = 1200×630 para redes, img/icons = favicon y PWA)
+  robots.txt, sitemap.xml, manifest.json
+data/leads.jsonl       → respaldo local de formularios (no se sube al repo)
 ```
+
+## Blog
+
+1. Crea `content/blog/mi-articulo.html` con el comentario JSON de metadatos al inicio (copia uno existente).
+2. Ejecuta `node scripts/build-blog.js`.
+3. Revisa con `npm start` y sube los cambios.
+
+## Ritmo de fondos (claro / oscuro)
+
+Todas las páginas siguen el mismo patrón: cabecera oscura → secciones alternando claro y oscuro → preguntas frecuentes en claro → CTA final oscuro. Si agregas o reordenas secciones, ejecuta:
+
+```bash
+python3 scripts/rhythm.py
+```
+
+y el script vuelve a asignar las clases `theme-light` / `tone-dark` a cada sección.
+
+## Variables de entorno (Hostinger → Variables de entorno)
+
+| Variable | Para qué sirve |
+| --- | --- |
+| `LEADS_WEBHOOK_URL` | Webhook (por ejemplo de n8n) que recibe cada formulario en JSON |
+| `RESEND_API_KEY` y `MAIL_FROM` | Envío de correos con [Resend](https://resend.com): avisos de formularios y presupuestos al cliente. `MAIL_FROM` debe ser un remitente verificado, p. ej. `Vektra Systems <web@vektrasystems.com>` |
+| `CONTACT_TO` | Correo que recibe las solicitudes (por defecto `info@vektrasystems.com`) |
+| `PAGESPEED_API_KEY` | Clave gratuita de Google PageSpeed Insights para la auditoría web. Sin ella Google limita mucho las consultas |
+
+Si no configuras ni el webhook ni Resend, los formularios se guardan en `data/leads.jsonl` y la página le pide al visitante que envíe también su solicitud por WhatsApp, así no se pierde ningún contacto.
 
 ## Probar en tu computadora
 
@@ -49,10 +79,6 @@ En hPanel, en la pantalla "Implementa tu app web" → **Despliega desde GitHub**
 4. Comando de inicio: `npm start` (o `node server.js`)
 5. Puerto: la app usa `process.env.PORT`, así que toma automáticamente el puerto que Hostinger le asigne — no hace falta configurarlo a mano.
 6. Guarda y despliega. Cada vez que hagas `git push` a `main`, puedes volver a desplegar desde el mismo panel para actualizar el sitio en vivo.
-
-## Reemplazar las imágenes
-
-Las imágenes actuales (`public/img/hero.jpg`, `portfolio-1.jpg` a `portfolio-4.jpg`) son fotos de stock puestas temporalmente porque no había material real disponible. Cuando tengas capturas reales de tus proyectos, reemplaza esos archivos manteniendo el mismo nombre y visualízalos con `npm start` antes de subir los cambios.
 
 ## SEO
 

@@ -4,3 +4,4 @@ node_modules/
 npm-debug.log*
 design-reference/
 .thumbnail
+data/
