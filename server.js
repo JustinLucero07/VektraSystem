@@ -77,7 +77,7 @@ const compressedCache = new Map(); // clave: ruta + mtime + codificación
 
 // Versión de CSS/JS según su fecha de modificación: el HTML siempre apunta
 // a la versión actual, así el navegador nunca mezcla HTML nuevo con CSS viejo.
-const VERSIONED_ASSETS = ['/css/style.css', '/js/main.js', '/img/loader.svg'];
+const VERSIONED_ASSETS = ['/css/style.css', '/js/main.js', '/js/vekti.js', '/img/loader.svg'];
 async function assetVersions() {
   const out = {};
   await Promise.all(VERSIONED_ASSETS.map(async (a) => {
@@ -192,16 +192,18 @@ app.use(express.static(PUBLIC_DIR, {
 // ---------------------------------------------------------------------------
 // 5. Formularios: /api/contacto y /api/cotizacion
 // ---------------------------------------------------------------------------
-const rateBuckets = new Map();
-function rateLimited(ip) {
-  const now = Date.now();
-  const windowMs = 10 * 60 * 1000;
-  const hits = (rateBuckets.get(ip) || []).filter((t) => now - t < windowMs);
-  hits.push(now);
-  rateBuckets.set(ip, hits);
-  if (rateBuckets.size > 5000) rateBuckets.clear();
-  return hits.length > 6;
+function makeLimiter(max, windowMs) {
+  const buckets = new Map();
+  return function limited(ip) {
+    const now = Date.now();
+    const hits = (buckets.get(ip) || []).filter((t) => now - t < windowMs);
+    hits.push(now);
+    buckets.set(ip, hits);
+    if (buckets.size > 5000) buckets.clear();
+    return hits.length > max;
+  };
 }
+const rateLimited = makeLimiter(6, 10 * 60 * 1000);     // formularios
 
 const clean = (v, max = 500) => String(v == null ? '' : v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, max);
 const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
@@ -340,7 +342,7 @@ api.post('/cotizacion', async (req, res) => {
       '<p>Este es el presupuesto referencial que calculaste en vektrasystems.com:</p>' +
       leadTable({ Solución: fields.Solución, 'Tipo de proyecto': fields['Tipo de proyecto'], Funcionalidades: fields.Funcionalidades, 'Presupuesto estimado': fields['Presupuesto estimado'] }) +
       '<p>Es un valor de referencia. Para confirmarlo con alcance y fechas cerradas, responde a este correo o escríbenos por WhatsApp: ' +
-      '<a href="https://wa.me/593992555864">+593 99 255 5864</a>.</p>' +
+      '<a href="https://wa.me/593968756290">+593 96 875 6290</a>.</p>' +
       '<p>— Ing. Justin Lucero, Vektra Systems</p></div>',
   };
   try {
@@ -349,6 +351,35 @@ api.post('/cotizacion', async (req, res) => {
   } catch (err) {
     console.error('[cotizacion]', err);
     res.status(500).json({ ok: false, error: 'No pudimos enviar tu presupuesto.' });
+  }
+});
+
+// Vekti: el visitante deja su nombre y WhatsApp dentro del chat
+api.post('/vekti-lead', async (req, res) => {
+  const b = req.body || {};
+  const fields = {
+    Nombre: clean(b.nombre, 120),
+    WhatsApp: clean(b.whatsapp, 40),
+    Resumen: clean(b.resumen, 600),
+    'Última pregunta': clean(b.pregunta, 600),
+  };
+  if (!fields.Nombre || !/^[+\d][\d\s()-]{6,}$/.test(fields.WhatsApp)) {
+    return res.status(400).json({ ok: false, error: 'Escribe tu nombre y un número de WhatsApp válido.' });
+  }
+  const lead = {
+    id: crypto.randomUUID(),
+    type: 'vekti',
+    date: new Date().toISOString(),
+    page: clean(b.page, 200),
+    subject: 'Nuevo contacto desde el chat de Vekti — ' + fields.Nombre,
+    fields,
+  };
+  try {
+    const notified = await deliverLead(lead);
+    res.json({ ok: true, notified });
+  } catch (err) {
+    console.error('[vekti-lead]', err);
+    res.status(500).json({ ok: false, error: 'No pudimos guardar tus datos.' });
   }
 });
 

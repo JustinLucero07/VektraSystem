@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  var WA_NUMBER = '593992555864';
+  var WA_NUMBER = '593968756290';
   var root = document.documentElement;
   root.classList.add('js');
 
@@ -118,6 +118,16 @@
     if (!el) return;
     el.className = 'form-status is-' + kind;
     el.textContent = text;
+    // Vekti celebra los envíos exitosos
+    if (kind === 'ok') {
+      var bot = document.createElement('img');
+      bot.src = '/img/bot/pulgar.webp';
+      bot.alt = '';
+      bot.width = 214;
+      bot.height = 326;
+      bot.className = 'form-status-bot';
+      el.insertBefore(bot, el.firstChild);
+    }
     if (linkHref) {
       var a = document.createElement('a');
       a.href = linkHref;

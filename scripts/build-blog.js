@@ -221,7 +221,7 @@ ${p.body}
             <p>Te orientamos sin costo y con precio cerrado antes de empezar.</p>
             <div class="post-cta-actions">
               <a href="${p.cta.href}" class="btn btn-primary">${esc(p.cta.label)} ${ARROW}</a>
-              <a href="https://wa.me/593992555864?text=${waText}" class="btn btn-whatsapp" target="_blank" rel="noopener">Preguntar por WhatsApp</a>
+              <a href="https://wa.me/593968756290?text=${waText}" class="btn btn-whatsapp" target="_blank" rel="noopener">Preguntar por WhatsApp</a>
             </div>
           </aside>
         </div>

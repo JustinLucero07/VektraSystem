@@ -61,6 +61,8 @@ def process(path):
             new = [c for c in cls if c not in STRIP]
             edits.append((start, end, set_classes(tag, new))); seq.append('C'); prev = 'D'; continue
         want = 'L' if prev == 'D' else 'D'
+        if 'vekti-section' in cls:  # vitrina del asistente: siempre oscura
+            want = 'D'
         if 'faq-section' in cls:
             want = 'L'
         new = [c for c in cls if c not in STRIP] + (['theme-light'] if want == 'L' else ['tone-dark'])
