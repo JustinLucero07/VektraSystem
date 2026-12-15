@@ -10827,7 +10827,8 @@ main > .vekti-section.tone-dark {
   right: 118px;
   bottom: 62px;
   z-index: 3;
-  padding: 9px 13px;
+  padding: 9px 16px;
+  width: max-content;
   border: 1px solid rgba(62, 230, 207, 0.45);
   border-radius: 14px 14px 4px 14px;
   background: rgba(12, 20, 40, 0.92);
@@ -10993,6 +10994,29 @@ main > .vekti-section.tone-dark {
   .error-bot-bubble,
   .calc-bot img,
   .form-status-bot {
+    animation: none;
+  }
+}
+
+/* Mano que saluda (SVG) en las burbujas de Vekti */
+.wave-icon {
+  display: inline-block;
+  margin: 0 1px;
+  color: #6ff0de;
+  vertical-align: -2px;
+  transform-origin: 70% 85%;
+  animation: wave-hand 2.4s ease-in-out 2.4s infinite;
+}
+
+@keyframes wave-hand {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10%, 30% { transform: rotate(16deg); }
+  20%, 40% { transform: rotate(-8deg); }
+  50% { transform: rotate(10deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-icon {
     animation: none;
   }
 }
