@@ -11,6 +11,8 @@
  *   RESEND_API_KEY    Clave de https://resend.com para enviar correos
  *   MAIL_FROM         Remitente verificado en Resend, p. ej. "Vektra Systems <web@vektrasystems.com>"
  *   CONTACT_TO        Correo que recibe las solicitudes (por defecto info@vektrasystems.com)
+ *   GA4_ID            ID de Google Analytics 4, p. ej. G-ABC123XYZ (activa la analítica en todas las páginas)
+ *   CLARITY_ID        ID de proyecto de Microsoft Clarity, p. ej. abcd1234ef (mapas de calor y grabaciones)
  */
 
 const express = require('express');
@@ -127,6 +129,21 @@ function pickEncoding(req) {
   return null;
 }
 
+// Analítica opcional: se inserta en cada página solo si hay IDs válidos en el entorno
+const GA4_ID = /^G-[A-Z0-9]{4,20}$/.test(process.env.GA4_ID || '') ? process.env.GA4_ID : '';
+const CLARITY_ID = /^[a-z0-9]{6,20}$/i.test(process.env.CLARITY_ID || '') ? process.env.CLARITY_ID : '';
+const ANALYTICS_SNIPPET =
+  (GA4_ID
+    ? '<script async src="https://www.googletagmanager.com/gtag/js?id=' + GA4_ID + '"></script>' +
+      '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","' + GA4_ID + '");</script>'
+    : '') +
+  (CLARITY_ID
+    ? '<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","' + CLARITY_ID + '");</script>'
+    : '');
+if ((process.env.GA4_ID && !GA4_ID) || (process.env.CLARITY_ID && !CLARITY_ID)) {
+  console.warn('[analítica] GA4_ID o CLARITY_ID con formato no válido: se ignoran.');
+}
+
 async function sendText(req, res, file, status = 200) {
   const type = TEXT_TYPES[file.ext];
   const versions = file.ext === '.html' ? await assetVersions() : null;
@@ -150,6 +167,7 @@ async function sendText(req, res, file, status = 200) {
       for (const [asset, v] of Object.entries(versions)) {
         html = html.split('"' + asset + '"').join('"' + asset + '?v=' + v + '"');
       }
+      if (ANALYTICS_SNIPPET) html = html.replace('</head>', ANALYTICS_SNIPPET + '</head>');
       raw = Buffer.from(html, 'utf8');
     }
     if (encoding === 'br') {

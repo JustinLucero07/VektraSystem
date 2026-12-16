@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="theme-color" content="#0c1428">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Desarrollo de Aplicaciones Web y Software en Ecuador | Vektra Systems</title>
+  <title>Aplicaciones Web y Software en Ecuador | Vektra Systems</title>
   <meta name="description" content="Desarrollo de aplicaciones web, plataformas SaaS y software a medida en Ecuador con React, Node.js, Python y PostgreSQL. Código propio y escalable.">
   <meta name="author" content="Vektra Systems">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -18,14 +18,14 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Vektra Systems">
   <meta property="og:url" content="https://vektrasystems.com/aplicaciones">
-  <meta property="og:title" content="Desarrollo de Aplicaciones Web y Software en Ecuador | Vektra Systems">
+  <meta property="og:title" content="Aplicaciones Web y Software en Ecuador | Vektra Systems">
   <meta property="og:description" content="Desarrollo de aplicaciones web, plataformas SaaS y software a medida en Ecuador con React, Node.js, Python y PostgreSQL. Código propio y escalable.">
   <meta property="og:image" content="https://vektrasystems.com/img/og/servicios.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Desarrollo de Aplicaciones Web y Software en Ecuador | Vektra Systems">
+  <meta name="twitter:title" content="Aplicaciones Web y Software en Ecuador | Vektra Systems">
   <meta name="twitter:description" content="Desarrollo de aplicaciones web, plataformas SaaS y software a medida en Ecuador con React, Node.js, Python y PostgreSQL. Código propio y escalable.">
   <meta name="twitter:image" content="https://vektrasystems.com/img/og/servicios.jpg">
 
@@ -93,14 +93,33 @@
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
-        <a href="/">Inicio</a>
-        <a href="/servicios" class="active" aria-current="page">Servicios</a>
-        <a href="/productos">Productos <span class="nav-badge-new">Venta</span></a>
+        <div class="nav-dd">
+          <a href="/servicios" class="nav-dd-top active">Servicios</a>
+          <button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="ddServicios" aria-label="Ver los servicios"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="nav-dd-menu" id="ddServicios">
+            <a href="/diseno-web">Diseño web</a>
+            <a href="/rediseno-web">Rediseño web</a>
+            <a href="/ecommerce">Tiendas online</a>
+            <a href="/software-a-medida">Software a medida</a>
+            <a href="/sistemas-empresariales">Sistemas ERP</a>
+            <a href="/aplicaciones" class="active" aria-current="page">Aplicaciones web</a>
+            <a href="/automatizaciones">Automatización e IA</a>
+            <a href="/seo">Posicionamiento SEO</a>
+            <a href="/mantenimiento-web">Mantenimiento web</a>
+            <a href="/servicios" class="nav-dd-all">Ver todos los servicios →</a>
+          </div>
+        </div>
+        <a href="/productos">Productos <span class="nav-badge-new">Nuevo</span></a>
         <a href="/planes">Planes</a>
         <a href="/portafolio">Portafolio</a>
-        <a href="/proceso">Proceso</a>
-        <a href="/nosotros">Nosotros</a>
-        <a href="/blog">Blog</a>
+        <div class="nav-dd">
+          <button type="button" class="nav-dd-btn nav-dd-label" aria-expanded="false" aria-controls="ddEmpresa">Empresa <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="nav-dd-menu" id="ddEmpresa">
+            <a href="/nosotros">Nosotros</a>
+            <a href="/proceso">Cómo trabajamos</a>
+            <a href="/blog">Blog</a>
+          </div>
+        </div>
         <a href="/contacto">Contacto</a>
         <div class="nav-mobile-cta">
           <a href="/contacto" class="btn btn-primary">Cotizar proyecto <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -316,7 +335,7 @@
             <a href="/automatizaciones" class="related-card"><strong>Automatización con IA</strong><span>WhatsApp, n8n y CRM</span><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
             <a href="/seo" class="related-card"><strong>Posicionamiento SEO</strong><span>Aparece en Google en tu ciudad</span><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
             <a href="/mantenimiento-web" class="related-card"><strong>Mantenimiento web</strong><span>Soporte, respaldos y seguridad</span><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-            <a href="/productos" class="related-card"><strong>Sistemas en venta</strong><span>Odontología, talleres y ópticas · $1,500</span><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a href="/productos" class="related-card"><strong>Sistemas en venta</strong><span>Odontología, talleres y ópticas · desde $790</span><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </nav>
       </section>
 

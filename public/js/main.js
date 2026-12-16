@@ -113,6 +113,48 @@
     });
   }
 
+  // ---- 5b. Menús desplegables (Servicios / Empresa) ----
+  var dropdowns = document.querySelectorAll('.nav-dd');
+  if (dropdowns.length) {
+    var closeAll = function (except) {
+      dropdowns.forEach(function (dd) {
+        if (dd === except) return;
+        dd.classList.remove('is-open');
+        var b = dd.querySelector('.nav-dd-btn');
+        if (b) b.setAttribute('aria-expanded', 'false');
+      });
+    };
+    dropdowns.forEach(function (dd) {
+      var btn = dd.querySelector('.nav-dd-btn');
+      if (!btn) return;
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = !dd.classList.contains('is-open');
+        closeAll(dd);
+        dd.classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      dd.addEventListener('focusout', function (e) {
+        if (!dd.contains(e.relatedTarget) && window.innerWidth > 1140) {
+          dd.classList.remove('is-open');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.nav-dd') && window.innerWidth > 1140) closeAll();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      var open = document.querySelector('.nav-dd.is-open');
+      if (open) {
+        closeAll();
+        var b = open.querySelector('.nav-dd-btn');
+        if (b) b.focus();
+      }
+    });
+  }
+
   // ---- Utilidades de formularios ----
   function setStatus(el, kind, text, linkHref, linkText) {
     if (!el) return;
@@ -166,10 +208,10 @@
     var selectedService = 'web';
     var selectedScope = '';
     var serviceBasePrices = {
-      'web': { name: 'Página Web Profesional', price: 95 },
-      'ecommerce': { name: 'Tienda Online E-commerce', price: 200 },
-      'sistema': { name: 'Sistema Gestor Empresarial (ERP)', price: 600 },
-      'app': { name: 'Software / App a Medida', price: 600 }
+      'web': { name: 'Página Web Profesional', price: 149 },
+      'ecommerce': { name: 'Tienda Online E-commerce', price: 290 },
+      'sistema': { name: 'Sistema Gestor Empresarial (ERP)', price: 800 },
+      'app': { name: 'Software / App a Medida', price: 800 }
     };
 
     var typeChips = calcContainer.querySelectorAll('[data-calc-type]');

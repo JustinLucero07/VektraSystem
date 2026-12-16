@@ -48,12 +48,12 @@
     precios: {
       keys: ['*precio', '*precios', '*costo', '*cuesta', 'cuanto vale', '*valor', 'tarifa', '*plan', '*planes', 'presupuesto', 'inversion', '*cobran', 'lista de precios'],
       a: 'Trabajamos con <b>pago único</b>, sin mensualidades obligatorias:<ul>' +
-        '<li>Página web: <b>desde $95</b> (Inicio Digital)</li>' +
-        '<li>Landing page para anuncios: <b>$120</b></li>' +
-        '<li>Web corporativa con SEO: <b>$150 – $175</b></li>' +
-        '<li>Tienda online: <b>$200 – $550</b>, según el número de productos</li>' +
-        '<li>Software o ERP a medida: <b>desde $600</b></li>' +
-        '<li>Sistema listo para clínicas, talleres u ópticas: <b>$1,500</b></li></ul>' +
+        '<li>Página web: <b>desde $149</b> (Web Inicial)</li>' +
+        '<li>Landing page para anuncios: <b>$179</b></li>' +
+        '<li>Web corporativa con SEO: <b>$249</b> (Web Profesional)</li>' +
+        '<li>Tienda online: <b>$290 – $690</b>, según el número de productos</li>' +
+        '<li>Software o ERP a medida: <b>desde $800</b></li>' +
+        '<li>Sistemas para clínicas, talleres u ópticas: licencia <b>desde $790</b></li></ul>' +
         'Los planes web incluyen dominio, hosting y SSL el primer año.',
       links: [['Ver todos los planes', '/planes'], ['Calcular mi presupuesto', '/cotizador']],
       chips: [['¿Cuánto tarda?', 'tiempos'], ['Formas de pago', 'pagos'], ['📝 Cotizar mi proyecto', 'cotizar']]
@@ -61,9 +61,9 @@
     web: {
       keys: ['pagina web', 'paginas web', 'sitio web', '*pagina', '*sitio', 'web corporativa', 'diseno web', 'web para mi negocio', 'una web'],
       a: 'Diseñamos webs <b>a medida, sin plantillas</b>, rápidas y listas para Google:<ul>' +
-        '<li><b>Inicio Digital — $95</b>: tu primera web en 5 días hábiles</li>' +
-        '<li><b>Landing Page Pro — $120</b>: para campañas de Meta o Google Ads</li>' +
-        '<li><b>Impacto Web — $175</b>: el más elegido, hasta 5 secciones + SEO</li></ul>' +
+        '<li><b>Web Inicial — $149</b>: tu primera web en 5 días hábiles</li>' +
+        '<li><b>Landing para Anuncios — $179</b>: para campañas de Meta o Google Ads</li>' +
+        '<li><b>Web Profesional — $249</b>: la más elegida, hasta 5 secciones + SEO</li></ul>' +
         'Todas con dominio, hosting, SSL y botón de WhatsApp.',
       links: [['Diseño web', '/diseno-web'], ['Ver planes', '/planes']],
       chips: [['Ver ejemplos', 'portafolio'], ['¿Dominio incluido?', 'hosting'], ['📝 Cotizar', 'cotizar']]
@@ -71,16 +71,16 @@
     tienda: {
       keys: ['tienda', 'ecommerce', 'e commerce', 'vender online', 'vender por internet', 'carrito', 'catalogo', 'productos online', 'woocommerce', 'cuantos productos'],
       a: 'Creamos tiendas online con pagos locales (<b>PayPhone, Kushki, Datafast</b>), Stripe y transferencias:<ul>' +
-        '<li><b>$200</b> — hasta 25 productos</li>' +
-        '<li><b>$250</b> — hasta 50 productos con variantes</li>' +
-        '<li><b>$300 – $550</b> — de 75 a más de 300 productos y módulos a medida</li></ul>' +
+        '<li><b>Tienda Inicial — $290</b>: hasta 30 productos con variantes</li>' +
+        '<li><b>Tienda Pro — $450</b>: hasta 150 productos con filtros y SEO</li>' +
+        '<li><b>Tienda Avanzada — $690</b>: más de 300 productos, envíos y módulos a medida</li></ul>' +
         'Tú administras productos, precios y stock desde tu propio panel.',
       links: [['Tiendas online', '/ecommerce'], ['Comparar pasarelas', '/blog/payphone-vs-kushki-vs-deuna']],
       chips: [['¿Cuánto tarda?', 'tiempos'], ['Ver ejemplos', 'portafolio'], ['📝 Cotizar', 'cotizar']]
     },
     sistemas: {
       keys: ['erp', 'sistema', 'sistemas', 'software', 'inventario', 'contabilidad', 'crm', 'gestion', 'a medida', 'odoo', 'punto de venta'],
-      a: 'Desarrollamos <b>sistemas a medida</b>: inventario, facturación electrónica SRI, clientes, cuentas por cobrar, reportes y roles por usuario. 100% en la nube y <b>el código es tuyo</b>.<br><br>Los proyectos a medida parten de <b>$600</b> y se entregan en 15 a 30 días hábiles, con avances cada semana.',
+      a: 'Desarrollamos <b>sistemas a medida</b>: inventario, facturación electrónica SRI, clientes, cuentas por cobrar, reportes y roles por usuario. 100% en la nube y <b>el código es tuyo</b>.<br><br>Los proyectos a medida parten de <b>$800</b> y se entregan en 15 a 30 días hábiles, con avances cada semana.',
       links: [['Sistemas empresariales', '/sistemas-empresariales'], ['Software a medida', '/software-a-medida']],
       chips: [['Sistemas listos para usar', 'productos'], ['Formas de pago', 'pagos'], ['📝 Cotizar', 'cotizar']]
     },
@@ -90,7 +90,7 @@
         '<li>🦷 <b>Odontología</b>: odontograma, historia clínica y citas con recordatorio por WhatsApp</li>' +
         '<li>🔧 <b>Talleres mecánicos</b>: órdenes con fotos, historial por placa, repuestos y caja</li>' +
         '<li>👓 <b>Ópticas</b>: recetas, órdenes al laboratorio, ventas e inventario</li></ul>' +
-        '<b>$1,500 pago único</b>, sin mensualidades, con facturación SRI. Lo instalamos en 48–72 horas y te hacemos una demo de 20 minutos por Google Meet.',
+        'Licencia de pago único: <b>odontología $790</b>, <b>talleres $890</b> y <b>ópticas $890</b> (varias sedes: $1,190 – $1,290). Sin mensualidades, con usuarios ilimitados. Lo instalamos en 48–72 horas y te hacemos una demo de 20 minutos por Google Meet.',
       links: [['Ver los sistemas', '/productos']],
       chips: [['Quiero una demo', 'humano'], ['Precios', 'precios']]
     },
@@ -169,18 +169,18 @@
     },
     economico: {
       keys: ['mas barato', 'mas economico', 'poco presupuesto', 'bajo presupuesto', 'lo minimo', 'plan basico', 'empezar', 'emprendimiento', 'emprendedor', 'no tengo mucho'],
-      a: 'Para empezar, el <b>Plan Inicio Digital cuesta $95</b> (pago único): web con diseño propio, dominio .com, hosting y SSL por 1 año, formulario y botón de WhatsApp. Se entrega en <b>5 días hábiles</b>. 🚀',
+      a: 'Para empezar, la <b>Web Inicial cuesta $149</b> (pago único): web con diseño propio, dominio .com, hosting y SSL por 1 año, formulario y botón de WhatsApp. Se entrega en <b>5 días hábiles</b>. 🚀',
       links: [['Ver planes básicos', '/planes']],
       chips: [['¿Qué incluye una web?', 'incluye'], ['📝 Cotizar', 'cotizar']]
     },
     recomendado: {
       keys: ['recomiendas', 'recomendado', 'mas elegido', 'mas vendido', 'mejor plan', 'cual plan', 'que plan', 'cual me conviene', 'que me conviene'],
-      a: 'Depende de tu objetivo 😉:<ul><li>Solo presencia y contacto → <b>Impacto Web $175</b>, el más elegido (5 secciones + SEO)</li><li>Anuncios en Meta/Google → <b>Landing Page Pro $120</b></li><li>Vender en línea → tienda desde <b>$200</b></li><li>Organizar tu operación → <b>sistema a medida</b> desde $600</li></ul>',
+      a: 'Depende de tu objetivo 😉:<ul><li>Solo presencia y contacto → <b>Web Profesional $249</b>, la más elegida (5 secciones + SEO)</li><li>Anuncios en Meta/Google → <b>Landing para Anuncios $179</b></li><li>Vender en línea → tienda desde <b>$290</b></li><li>Organizar tu operación → <b>sistema a medida</b> desde $800</li></ul>',
       chips: [['📝 Cotizar mi proyecto', 'cotizar'], ['Precios', 'precios']]
     },
     landing: {
       keys: ['landing', 'landing page', 'pagina de aterrizaje', 'anuncios', 'publicidad', 'facebook ads', 'google ads', 'meta ads', 'campana', 'pixel'],
-      a: 'La <b>Landing Page Pro cuesta $120</b> y se entrega en <b>4 días hábiles</b>: estructura pensada para convertir, formulario con captura de prospectos e integración de píxeles de Meta y Google para medir tus anuncios. 🎯',
+      a: 'La <b>Landing para Anuncios cuesta $179</b> y se entrega en <b>4 días hábiles</b>: estructura pensada para convertir, formulario con captura de prospectos e integración de píxeles de Meta y Google para medir tus anuncios. 🎯',
       links: [['Ver planes', '/planes']],
       chips: [['📝 Cotizar', 'cotizar'], ['¿Cuánto tarda?', 'tiempos']]
     },
@@ -240,7 +240,7 @@
     },
     sri: {
       keys: ['sri', 'factura electronica', 'facturacion electronica', 'facturacion', 'facturar', 'comprobantes'],
-      a: 'Sí 🧾. Nuestros sistemas y ERP incluyen <b>facturación electrónica SRI</b>. Los sistemas listos para clínicas, talleres y ópticas ya la traen incluida en su licencia de <b>$1,500</b>.',
+      a: 'Sí 🧾. Nuestros sistemas y ERP incluyen <b>facturación electrónica SRI</b>. Los sistemas listos para <b>odontología</b> y <b>talleres</b> ya traen facturación electrónica en su licencia (desde <b>$790</b>), y el de <b>ópticas</b> importa tus comprobantes del SRI.',
       links: [['Sistemas empresariales', '/sistemas-empresariales'], ['Sistemas listos', '/productos']],
       chips: [['📝 Cotizar', 'cotizar']]
     },
@@ -252,7 +252,7 @@
     },
     envios: {
       keys: ['envio', 'envios', 'delivery', 'despacho', 'costo de envio'],
-      a: 'El <b>cálculo de envíos</b> viene en el plan <b>E-Commerce Maestro ($400)</b> y superiores, junto con varias pasarelas de pago y un módulo a medida. 📦',
+      a: 'El <b>cálculo de envíos</b> viene en la <b>Tienda Avanzada ($690)</b>, junto con varias pasarelas de pago y módulos a medida. 📦',
       links: [['Ver planes', '/planes']],
       chips: [['Tienda online', 'tienda'], ['📝 Cotizar', 'cotizar']]
     },
@@ -326,10 +326,10 @@
     tipo: [['🌐 Página web', 'Página web'], ['🛒 Tienda online', 'Tienda online'], ['⚙️ Sistema / ERP', 'Sistema o ERP a medida'], ['🦷 Sistema clínica / taller / óptica', 'Sistema listo para mi negocio'], ['🤖 Automatización / bot', 'Automatización con IA'], ['🔁 Rediseñar mi web', 'Rediseño de mi web actual']],
     plazo: [['⚡ Lo antes posible', 'lo antes posible'], ['📅 Este mes', 'este mes'], ['🧭 Solo estoy explorando', 'sin apuro, estoy explorando']],
     hint: {
-      'Página web': 'Para una web, los planes van de <b>$95 a $175</b> y se entregan en 4 a 12 días hábiles.',
-      'Tienda online': 'Para una tienda online, los planes van de <b>$200 a $550</b> según el número de productos.',
-      'Sistema o ERP a medida': 'Los sistemas a medida parten de <b>$600</b> y se planifican en 15 a 30 días hábiles.',
-      'Sistema listo para mi negocio': 'Los sistemas listos cuestan <b>$1,500 pago único</b> y se instalan en 48–72 horas.',
+      'Página web': 'Para una web, los planes van de <b>$149 a $249</b> y se entregan en 4 a 10 días hábiles.',
+      'Tienda online': 'Para una tienda online, los planes van de <b>$290 a $690</b> según el número de productos.',
+      'Sistema o ERP a medida': 'Los sistemas a medida parten de <b>$800</b> y se planifican en 15 a 30 días hábiles.',
+      'Sistema listo para mi negocio': 'Los sistemas listos tienen licencia <b>desde $790 pago único</b> y se instalan en 48–72 horas.',
       'Automatización con IA': 'Las automatizaciones se cotizan según los flujos; muchas quedan listas en pocos días.',
       'Rediseño de mi web actual': 'Para rediseños revisamos tu web actual y te damos un precio cerrado.'
     }

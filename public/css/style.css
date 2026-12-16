@@ -11020,3 +11020,190 @@ main > .vekti-section.tone-dark {
     animation: none;
   }
 }
+
+/* ==========================================================================
+   29. Menú con desplegables (Servicios / Empresa)
+   ========================================================================== */
+.nav-dd {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.nav-links .nav-dd-top {
+  padding-right: 4px;
+}
+
+.nav-dd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 8px 8px 4px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #aab5ca;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 550;
+  cursor: pointer;
+  transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+
+.nav-dd-btn.nav-dd-label {
+  padding: 8px 12px;
+}
+
+.nav-dd-btn svg {
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.nav-dd-btn:hover,
+.nav-dd-btn.active,
+.nav-dd.is-open .nav-dd-btn {
+  color: #ffffff;
+}
+
+.nav-dd-btn:focus-visible {
+  outline: 2px solid #6ff0de;
+  outline-offset: 2px;
+}
+
+.nav-dd.is-open .nav-dd-btn svg {
+  transform: rotate(180deg);
+}
+
+.nav-dd-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 120;
+  display: grid;
+  min-width: 250px;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  background: #0c1428;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.18s ease, transform 0.22s var(--ease-out), visibility 0s linear 0.22s;
+}
+
+/* Puente invisible para que el menú no se cierre al bajar el cursor */
+.nav-dd-menu::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 12px;
+}
+
+.nav-dd.is-open .nav-dd-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.18s ease, transform 0.22s var(--ease-out), visibility 0s;
+}
+
+@media (hover: hover) and (min-width: 1141px) {
+  .nav-dd:hover .nav-dd-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.18s ease, transform 0.22s var(--ease-out), visibility 0s;
+  }
+
+  .nav-dd:hover .nav-dd-btn svg {
+    transform: rotate(180deg);
+  }
+}
+
+.nav-links .nav-dd-menu a {
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+}
+
+.nav-links .nav-dd-menu a::after {
+  display: none;
+}
+
+.nav-links .nav-dd-menu a.active {
+  background: rgba(62, 230, 207, 0.1);
+  color: #6ff0de;
+}
+
+.nav-links .nav-dd-menu .nav-dd-all {
+  margin-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 0 0 10px 10px;
+  color: #6ff0de;
+  font-weight: 650;
+}
+
+/* Menú lateral (móvil y tablet) */
+@media (max-width: 1140px) {
+  .nav-dd {
+    flex-wrap: wrap;
+  }
+
+  .nav-dd > .nav-dd-top {
+    flex: 1;
+  }
+
+  .nav-dd-btn {
+    padding: 14px;
+    font-size: 1.05rem;
+    color: #d2dbea;
+  }
+
+  .nav-dd-btn.nav-dd-label {
+    flex: 1;
+    justify-content: space-between;
+    padding: 14px;
+    border-radius: 12px;
+  }
+
+  .nav-dd-btn.active {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .nav-dd-menu {
+    position: static;
+    display: none;
+    width: 100%;
+    min-width: 0;
+    margin: 2px 0 8px;
+    padding: 4px 0 4px 12px;
+    border: 0;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+
+  .nav-dd.is-open .nav-dd-menu {
+    display: grid;
+  }
+
+  .nav-links .nav-dd-menu a {
+    padding: 10px 12px;
+    font-size: 0.96rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-dd-menu,
+  .nav-dd-btn svg {
+    transition: none;
+  }
+}
